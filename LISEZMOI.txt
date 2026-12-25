@@ -1,18 +1,24 @@
-TP Le Labyrinthe hanté — comparaison de chemins
+The Haunted Labyrinth — path comparison
 =======================================
 
-Installation : Python 3.8+ puis   pip install pygame
+Setup: Python 3.8+, then   pip install pygame
 
-Vous ne modifiez QUE algos.py.
+You only edit algos.py.
 
-  python tests_algos.py              vérifier vos fonctions
-  python jeu.py                      jouer (carte manoir)
-  python jeu.py cartes/marais.txt    jouer sur l'autre carte
-  python course.py                   banc d'essai (partie 4)
+  python tests_algos.py              check your functions
+  python jeu.py                      play (five-level campaign)
+  python jeu.py cartes/manoir.txt    play a single map
+  python course.py                   benchmark (part 4)
 
-Algorithmes comparés : Dijkstra (coût minimal), Greedy Best-First (heuristique
-seule, rapide mais non optimal) et A* (coût + heuristique).
+Algorithms compared: Dijkstra (lowest cost), Greedy Best-First (heuristic
+only, fast but not optimal) and A* (cost + heuristic).
 
-Chaque fantôme utilise son propre algorithme : Dijkstra, Greedy Best-First ou A*.
+Each ghost runs its own algorithm: Dijkstra, Greedy Best-First or A*.
 
-Touches du jeu : flèches/ZQSD, E explorations, C comparer les trois, H poids de A*, P pause, R rejouer, Alt+Entrée plein écran, Échap.
+Five levels. Level 1 is the original board with all three ghosts; the four
+after it are drawn as mazes, one faster than the last, and each one is shaped
+so the three ways of searching show themselves. The score rewards coins, the
+cleared level and speed; a level's points only count once you reach the exit.
+
+Keys: arrows/WASD, E explore, C compare the three, H A* weight, P pause,
+R restart the level, L light/dark theme, Alt+Enter fullscreen, Esc quit.
