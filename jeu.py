@@ -1083,5 +1083,5 @@ class Jeu:
 
 
 if __name__ == '__main__':
-    fichier = sys.argv[1] if len(sys.argv) > 1 else 'cartes/manoir.txt'
+    fichier = sys.argv[1] if len(sys.argv) > 1 else None
     Jeu(fichier).lancer()
