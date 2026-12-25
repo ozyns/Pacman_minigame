@@ -1,0 +1,18 @@
+TP Le Labyrinthe hanté — comparaison de chemins
+=======================================
+
+Installation : Python 3.8+ puis   pip install pygame
+
+Vous ne modifiez QUE algos.py.
+
+  python tests_algos.py              vérifier vos fonctions
+  python jeu.py                      jouer (carte manoir)
+  python jeu.py cartes/marais.txt    jouer sur l'autre carte
+  python course.py                   banc d'essai (partie 4)
+
+Algorithmes comparés : Dijkstra (coût minimal), Greedy Best-First (heuristique
+seule, rapide mais non optimal) et A* (coût + heuristique).
+
+Chaque fantôme utilise son propre algorithme : Dijkstra, Greedy Best-First ou A*.
+
+Touches du jeu : flèches/ZQSD, E explorations, C comparer les trois, H poids de A*, P pause, R rejouer, Alt+Entrée plein écran, Échap.
