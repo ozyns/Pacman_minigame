@@ -5,6 +5,11 @@ TP Le Labyrinthe hanté — algorithmes de recherche de chemin.
 Vérifiez les algorithmes avec :   python tests_algos.py
 Comparez-les dans le jeu :        touche C
 
+Les trois algorithmes du jeu portent chacun une banniere, plus bas :
+    DIJKSTRA ............ fantome rouge    optimal, par cout croissant
+    GREEDY BEST-FIRST ... fantome orange   rapide, mais pas optimal
+    A* .................. fantome violet   optimal, avec moins de cases vues
+
 La carte est une grille : grille[ligne][colonne] contient un caractère.
 Une case est repérée par un tuple (ligne, colonne).
 
@@ -160,6 +165,13 @@ def bfs(grille, depart, arrivee):
     )
 
 
+# ===========================================================================
+# DIJKSTRA - le fantome rouge
+#   Explore par cout croissant depuis le depart : il traite toujours la case la
+#   moins chere a atteindre, et s'arrete quand l'arrivee sort du tas.
+#   Optimal : oui. Une case sortie du tas a son cout definitif, donc le chemin
+#   trouve est le moins cher possible.
+# ===========================================================================
 def dijkstra(grille, depart, arrivee):
     """Dijkstra : trouve le chemin de coût total minimal.
 
@@ -206,6 +218,13 @@ def dijkstra(grille, depart, arrivee):
     )
 
 
+# ===========================================================================
+# GREEDY BEST-FIRST - le fantome orange
+#   Trie le tas sur la seule estimation du reste a parcourir : il fonce vers
+#   l'arrivee sans regarder le cout deja paye.
+#   Optimal : non. Il ignore les murs et les terrains chers qui sont sur la
+#   ligne droite, donc son chemin peut etre long et couteux.
+# ===========================================================================
 def greedy(grille, depart, arrivee, h=None):
     """Greedy Best-First : développe d'abord la case la plus proche du but.
 
@@ -256,6 +275,13 @@ def manhattan(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
+# ===========================================================================
+# A* - le fantome violet
+#   Trie le tas sur g(n) + h(n) : le cout deja paye plus l'estimation du reste.
+#   Optimal : oui avec le poids 1 et une heuristique admissible, parce qu'il ne
+#   developpe jamais une case dont le cout ne peut plus s'ameliorer ; il voit
+#   ainsi moins de cases que Dijkstra.
+# ===========================================================================
 def astar(grille, depart, arrivee, h=manhattan, poids=1.0):
     """A* : comme Dijkstra, mais le tas est trié par f(n) = g(n) + poids * h(n, arrivee).
 
@@ -307,7 +333,9 @@ def astar(grille, depart, arrivee, h=manhattan, poids=1.0):
     )
 
 
-# Table utilisée par le jeu et le banc d'essai (ne pas modifier).
+# Table utilisee par le jeu et le banc d'essai (ne pas modifier).
+# C'est ici que le jeu retrouve la fonction d'un fantome : le nom vient de
+# ORDRE_ALGOS, et chaque fonction porte sa banniere plus haut dans ce fichier.
 ALGORITHMES = {
     'Dijkstra': dijkstra,
     'Greedy Best-First': greedy,
